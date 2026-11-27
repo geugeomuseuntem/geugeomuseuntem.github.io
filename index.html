@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그거무슨템</title>
+<meta name="description" content="그거무슨템 쇼츠에 나온 거 모아둔 곳">
+<meta property="og:title" content="그거무슨템">
+<meta property="og:description" content="쇼츠에 나온 거 모아둔 곳">
+<style>
+:root{--bg:#111;--card:#1c1c1c;--line:#2c2c2c;--y:#FFD400;--pink:#E0245E;--t:#f3f3f3;--s:#9a9a9a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:12px 0 8px}
+.logo{display:inline-block;background:var(--y);color:#111;font-weight:900;font-size:22px;padding:8px 16px;border-radius:999px}
+.logo b{color:var(--pink)}
+h1{font-size:18px;margin:14px 0 4px}
+.sub{color:var(--s);font-size:13px;margin:0}
+.search{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:2}
+.search input{width:100%;font-size:17px;padding:14px 16px;border-radius:12px;border:2px solid var(--y);background:#000;color:var(--t);outline:none}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;color:var(--t);text-decoration:none}
+.item:active{transform:scale(.99)}
+.item.hit{border-color:var(--y);box-shadow:0 0 0 2px var(--y) inset}
+.no{flex:none;background:var(--y);color:#111;font-weight:800;border-radius:8px;padding:6px 8px;font-size:14px}
+.label{flex:1;font-size:15px;line-height:1.35}
+.go{flex:none;background:var(--pink);color:#fff;font-weight:700;font-size:13px;padding:8px 10px;border-radius:8px}
+.empty{display:none;text-align:center;color:var(--s);padding:24px 0}
+footer{color:var(--s);font-size:12px;line-height:1.6;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">그거 <b>무슨템?</b></div>
+    <h1>영상에 나온 거 여기 다 있어요</h1>
+    <p class="sub">쇼츠 설명란에 있는 번호 찾으시면 돼요 (2026.11.27)</p>
+  </header>
+  <div class="search"><input id="q" inputmode="numeric" placeholder="번호 검색 (예: 7)" autocomplete="off"></div>
+  <div id="list">
+    <a class="item" id="n010" href="https://link.coupang.com/a/i0IiVOvvJ6" target="_blank" rel="sponsored noopener" data-no="010" data-q="생라면 대신 먹는다는 그 과자">
+      <span class="no">#010</span>
+      <span class="label">생라면 대신 먹는다는 그 과자</span>
+      <span class="go">쿠팡</span>
+    </a>
+    <a class="item" id="n009" href="https://link.coupang.com/a/i0IiI2ZnMq" target="_blank" rel="sponsored noopener" data-no="009" data-q="응가 냄새 안 새는 그 쓰레기통">
+      <span class="no">#009</span>
+      <span class="label">응가 냄새 안 새는 그 쓰레기통</span>
+      <span class="go">쿠팡</span>
+    </a>
+    <a class="item" id="n008" href="https://link.coupang.com/a/i0IiwhKT80" target="_blank" rel="sponsored noopener" data-no="008" data-q="10년 실패 끝에 정착한 그 트레이">
+      <span class="no">#008</span>
+      <span class="label">10년 실패 끝에 정착한 그 트레이</span>
+      <span class="go">쿠팡</span>
+    </a>
+    <a class="item" id="n007" href="https://link.coupang.com/a/i0IijBbI1A" target="_blank" rel="sponsored noopener" data-no="007" data-q="먹자마자 퀄리티 좋다던 그 떡">
+      <span class="no">#007</span>
+      <span class="label">먹자마자 퀄리티 좋다던 그 떡</span>
+      <span class="go">쿠팡</span>
+    </a>
+    <a class="item" id="n006" href="https://link.coupang.com/a/i0Il3z0zOC" target="_blank" rel="sponsored noopener" data-no="006" data-q="아기 모기 물렸을 때 붙이는 그 패치">
+      <span class="no">#006</span>
+      <span class="label">아기 모기 물렸을 때 붙이는 그 패치</span>
+      <span class="go">쿠팡</span>
+    </a>
+    <a class="item" id="n005" href="https://link.coupang.com/a/i0IkwC6cMu" target="_blank" rel="sponsored noopener" data-no="005" data-q="네 개 고민하다 두 개 산 그 냄비">
+      <span class="no">#005</span>
+      <span class="label">네 개 고민하다 두 개 산 그 냄비</span>
+      <span class="go">쿠팡</span>
+    </a>
+    <a class="item" id="n004" href="https://link.coupang.com/a/i0ImCcVYmO" target="_blank" rel="sponsored noopener" data-no="004" data-q="에프에 3분 구워 먹는 그 과자">
+      <span class="no">#004</span>
+      <span class="label">에프에 3분 구워 먹는 그 과자</span>
+      <span class="go">쿠팡</span>
+    </a>
+    <a class="item" id="n003" href="https://link.coupang.com/a/i0IhGDB1Nc" target="_blank" rel="sponsored noopener" data-no="003" data-q="방송 중 천장에 몰래 붙여놓는 그것">
+      <span class="no">#003</span>
+      <span class="label">방송 중 천장에 몰래 붙여놓는 그것</span>
+      <span class="go">쿠팡</span>
+    </a>
+    <a class="item" id="n002" href="https://link.coupang.com/a/i0IhtPnF92" target="_blank" rel="sponsored noopener" data-no="002" data-q="가스레인지 묵은때 싹 닦은 그 청소기">
+      <span class="no">#002</span>
+      <span class="label">가스레인지 묵은때 싹 닦은 그 청소기</span>
+      <span class="go">쿠팡</span>
+    </a>
+    <a class="item" id="n001" href="https://link.coupang.com/a/i0Ijyq0eAe" target="_blank" rel="sponsored noopener" data-no="001" data-q="너무 달아서 목이 칼칼하다는 그 디저트">
+      <span class="no">#001</span>
+      <span class="label">너무 달아서 목이 칼칼하다는 그 디저트</span>
+      <span class="go">쿠팡</span>
+    </a>
+  </div>
+  <p class="empty" id="empty">아직 안 올린 번호예요. 조금만 기다려 주세요</p>
+  <footer>
+    이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+    가격이랑 재고는 그때그때 달라요. 똑같은 게 안 팔리는 건 비슷한 걸로 걸어뒀어요.<br>
+    유튜브 @그거무슨템
+  </footer>
+</div>
+<script>
+const q=document.getElementById('q'),items=[...document.querySelectorAll('.item')],empty=document.getElementById('empty');
+function f(){const v=q.value.trim().replace(/^#/,'');let n=0;
+ items.forEach(a=>{const ok=!v||(/^\d+$/.test(v)?a.dataset.no===v.padStart(3,'0')||a.dataset.no.includes(v):a.dataset.q.includes(v));
+ a.style.display=ok?'':'none';a.classList.toggle('hit',!!v&&ok);if(ok)n++;});empty.style.display=n?'none':'block';}
+q.addEventListener('input',f);
+const h=location.hash.replace('#','');if(h){q.value=h;f();}
+</script>
+</body>
+</html>

@@ -326,6 +326,14 @@ const live=[...document.querySelectorAll('.item')];items.length=0;items.push(...
 const day=864e5;live.forEach(a=>{const p=Date.parse(a.dataset.pub);if(p&&Date.now()-p<day){const t=a.querySelector('.top');const s=document.createElement('span');s.className='new';s.textContent='NEW';t.prepend(s);}});
 q.addEventListener('input',f);
 const h=location.hash.replace('#','');if(h){q.value=h;f();}
+// 방문·클릭 집계 (2026-12-07): 번호와 들어온 곳(yt/ig/tt)만 보낸다. 쿠키·개인정보 없음. 실패해도 페이지는 그대로 동작
+(function(){var EP='https://geugeo-clicks.pages.dev/e',k=Math.random().toString(36).slice(2,10);
+ function send(t,n){try{var b=JSON.stringify({t:t,n:n||'',s:src||'',k:k});
+  if(navigator.sendBeacon)navigator.sendBeacon(EP,new Blob([b],{type:'text/plain'}));
+  else fetch(EP,{method:'POST',body:b,keepalive:true,mode:'no-cors'});}catch(e){}}
+ window.__gmtSend=send;send('v','');
+ document.getElementById('list').addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a.item');if(a)send('c',a.dataset.no);},true);
+})();
 </script>
 </body>
 </html>

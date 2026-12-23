@@ -121,8 +121,8 @@ footer{color:var(--s);font-size:12px;line-height:1.6;margin-top:28px;border-top:
       <span class="txt"><span class="top"><span class="no">#078</span><span class="who">고소영</span></span><span class="label">고소영이 교정기 때문에 갖고 다닌다는 그 구강 관리템</span></span>
       <span class="go">쿠팡에서<br>보기</span>
     </a>
-    <a class="item" id="n077" href="https://link.coupang.com/a/js6zGxq2CW" target="_blank" rel="sponsored noopener" data-no="077" data-pub="2026-12-18T12:15:00+09:00" data-q="김숙이 커피잔 위에 뚜껑처럼 덮어뒀다 먹는 그 과자 김숙" data-yt="https://link.coupang.com/a/js6zW8aDw4" data-ig="https://link.coupang.com/a/js6AjwOzq8" data-tt="https://link.coupang.com/a/js6AF6C484">
-      <img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/uZKBpNkPF-8/oardefault.jpg" onerror="this.onerror=null;this.src=&#39;https://i.ytimg.com/vi/uZKBpNkPF-8/hqdefault.jpg&#39;">
+    <a class="item" id="n077" href="https://link.coupang.com/a/js6zGxq2CW" target="_blank" rel="sponsored noopener" data-no="077" data-pub="2026-12-18T12:15:00+09:00" data-repub="2026-12-27T12:15:00+09:00" data-q="김숙이 커피잔 위에 뚜껑처럼 덮어뒀다 먹는 그 과자 김숙" data-yt="https://link.coupang.com/a/js6zW8aDw4" data-ig="https://link.coupang.com/a/js6AjwOzq8" data-tt="https://link.coupang.com/a/js6AF6C484">
+      <img class="th" loading="lazy" alt="" src="thumbs/077.jpg" onerror="this.onerror=null;this.src=&#39;https://i.ytimg.com/vi/qkhmtjHlKGY/oardefault.jpg&#39;">
       <span class="txt"><span class="top"><span class="no">#077</span><span class="who">김숙</span></span><span class="label">김숙이 커피잔 위에 뚜껑처럼 덮어뒀다 먹는 그 과자</span></span>
       <span class="go">쿠팡에서<br>보기</span>
     </a>
@@ -510,6 +510,9 @@ function f(){const v=q.value.trim().replace(/^#/,'');let n=0;
  items.forEach(a=>{const ok=!v||(/^\d+$/.test(v)?a.dataset.no===v.padStart(3,'0')||a.dataset.no.includes(v):a.dataset.q.includes(v));
  a.style.display=ok?'':'none';a.classList.toggle('hit',!!v&&ok);if(ok)n++;});empty.style.display=n?'none':'block';}
 items.forEach(a=>{const p=a.dataset.pub;if(p&&Date.now()<Date.parse(p))a.remove();});
+// 다시 올린 영상(data-repub): 새 공개 시각이 지나면 그 시각 기준 자리로 옮긴다(맨 위·NEW). 그 전에는 예전 자리에 그대로
+try{const L=document.getElementById('list');[...L.querySelectorAll('.item[data-repub]')].forEach(a=>{const t=Date.parse(a.dataset.repub);if(!t||Date.now()<t)return;
+ a.dataset.pub=a.dataset.repub;const b=[...L.querySelectorAll('.item')].find(x=>x!==a&&!(Date.parse(x.dataset.pub)>t));L.insertBefore(a,b||null);});}catch(e){}
 let src=(new URLSearchParams(location.search).get('c')||'').toLowerCase();
 try{if(/^(yt|ig|tt)$/.test(src))sessionStorage.setItem('c',src);else src=sessionStorage.getItem('c')||'';}catch(e){}
 if(/^(yt|ig|tt)$/.test(src))items.forEach(a=>{const u=a.dataset[src];if(u)a.href=u;});
